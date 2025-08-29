@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReAct 工具集合 - 欢迎</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .welcome-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 50px;
+        }
+
+        .interface-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .interface-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .interface-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .card-features li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .card-features li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .card-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .card-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .features-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .features-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+
+            .interface-options {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+        </div>
+
+        <h1 class="title">ReAct 工具集合</h1>
+        <p class="subtitle">智能搜索、安全计算、ReAct代理 - 一站式AI工具平台</p>
+
+        <div class="interface-options">
+            <a href="/chat" class="interface-card">
+                <div class="card-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h2 class="card-title">对话界面</h2>
+                <p class="card-description">
+                    通过自然语言对话的方式使用所有功能，智能路由到合适的工具
+                </p>
+                <ul class="card-features">
+                    <li>自然语言交互</li>
+                    <li>智能意图识别</li>
+                    <li>实时对话体验</li>
+                    <li>多轮对话支持</li>
+                </ul>
+                <div class="card-button">
+                    <i class="fas fa-arrow-right"></i> 开始对话
+                </div>
+            </a>
+
+            <a href="/tools" class="interface-card">
+                <div class="card-icon">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <h2 class="card-title">工具集合</h2>
+                <p class="card-description">
+                    分模块使用各种工具，每个功能都有独立的操作界面
+                </p>
+                <ul class="card-features">
+                    <li>模块化操作</li>
+                    <li>详细参数配置</li>
+                    <li>独立功能测试</li>
+                    <li>可视化结果展示</li>
+                </ul>
+                <div class="card-button">
+                    <i class="fas fa-arrow-right"></i> 使用工具
+                </div>
+            </a>
+        </div>
+
+        <div class="features-section">
+            <h3 class="features-title">🌟 核心功能</h3>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-search"></i>
+                    <h4>智能搜索</h4>
+                    <p>基于Serper API的实时网络搜索</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-calculator"></i>
+                    <h4>安全计算</h4>
+                    <p>支持数学函数的安全表达式计算</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>智能推理</h4>
+                    <p>基于ReAct框架的智能代理推理</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-cogs"></i>
+                    <h4>任务执行</h4>
+                    <p>复杂任务的自动化处理和执行</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-heart"></i> 基于ReAct框架构建的智能工具集合</p>
+            <p>支持多种交互方式，满足不同使用场景需求</p>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.interface-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        // 检查系统状态
+        async function checkSystemStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('系统状态:', data.status);
+                }
+            } catch (error) {
+                console.log('系统状态检查失败，但不影响使用');
+            }
+        }
+
+        // 页面加载后检查状态
+        setTimeout(checkSystemStatus, 1000);
+    </script>
+</body>
+</html>

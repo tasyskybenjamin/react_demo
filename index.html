@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReAct 工具集合</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tool-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .search-icon { background: linear-gradient(45deg, #FF6B6B, #FF8E53); }
+        .calc-icon { background: linear-gradient(45deg, #4ECDC4, #44A08D); }
+        .agent-icon { background: linear-gradient(45deg, #A8E6CF, #7FCDCD); }
+        .openai-icon { background: linear-gradient(45deg, #FFD93D, #FF6B6B); }
+        .executor-icon { background: linear-gradient(45deg, #6C5CE7, #A29BFE); }
+
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .tool-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+
+        .result-area.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .result-content {
+            color: #555;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            color: #e74c3c;
+            background: #fdf2f2;
+            border-left-color: #e74c3c;
+        }
+
+        .success {
+            color: #27ae60;
+            background: #f2fdf2;
+            border-left-color: #27ae60;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .tool-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> ReAct 工具集合</h1>
+            <p>智能搜索、安全计算、ReAct代理 - 一站式AI工具平台</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- 搜索工具 -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="tool-title">智能搜索</div>
+                </div>
+                <div class="tool-description">
+                    使用Serper API进行实时网络搜索，获取最新信息
+                </div>
+                <div class="input-group">
+                    <label for="search-query">搜索关键词</label>
+                    <input type="text" id="search-query" placeholder="输入您要搜索的内容...">
+                </div>
+                <button class="btn" onclick="performSearch()">
+                    <i class="fas fa-search"></i> 开始搜索
+                </button>
+                <div id="search-result" class="result-area">
+                    <div class="result-title">搜索结果</div>
+                    <div class="result-content"></div>
+                </div>
+            </div>
+
+            <!-- 计算器工具 -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon calc-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="tool-title">安全计算器</div>
+                </div>
+                <div class="tool-description">
+                    支持基本运算和数学函数，避免代码注入风险
+                </div>
+                <div class="input-group">
+                    <label for="calc-expression">数学表达式</label>
+                    <input type="text" id="calc-expression" placeholder="例如: 2 + 3 * 4, sin(0), sqrt(16)">
+                </div>
+                <div class="input-group">
+                    <label for="calc-type">计算器类型</label>
+                    <select id="calc-type">
+                        <option value="standard">标准计算器 (支持数学函数)</option>
+                        <option value="safe">安全计算器 (仅基本运算)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="performCalculation()">
+                    <i class="fas fa-equals"></i> 计算结果
+                </button>
+                <div id="calc-result" class="result-area">
+                    <div class="result-title">计算结果</div>
+                    <div class="result-content"></div>
+                </div>
+            </div>
+
+            <!-- 基础ReAct代理 -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon agent-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="tool-title">基础ReAct代理</div>
+                </div>
+                <div class="tool-description">
+                    基于ReAct框架的智能代理，结合推理和行动解决问题
+                </div>
+                <div class="input-group">
+                    <label for="agent-question">问题描述</label>
+                    <textarea id="agent-question" rows="3" placeholder="输入您的问题，例如：计算 25 * 4 + 18"></textarea>
+                </div>
+                <button class="btn" onclick="askBasicAgent()">
+                    <i class="fas fa-comments"></i> 询问代理
+                </button>
+                <div id="agent-result" class="result-area">
+                    <div class="result-title">代理回答</div>
+                    <div class="result-content"></div>
+                </div>
+            </div>
+
+            <!-- OpenAI ReAct代理 -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon openai-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div class="tool-title">OpenAI ReAct代理</div>
+                </div>
+                <div class="tool-description">
+                    基于GPT-4的高级ReAct代理，具备强大的推理能力
+                </div>
+                <div class="input-group">
+                    <label for="openai-question">问题描述</label>
+                    <textarea id="openai-question" rows="3" placeholder="输入复杂问题，例如：搜索机器学习信息并计算相关数据"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" id="openai-verbose"> 显示详细推理过程
+                    </label>
+                </div>
+                <button class="btn" onclick="askOpenAIAgent()">
+                    <i class="fas fa-robot"></i> 询问AI代理
+                </button>
+                <div id="openai-result" class="result-area">
+                    <div class="result-title">AI代理回答</div>
+                    <div class="result-content"></div>
+                </div>
+            </div>
+
+            <!-- Agent执行器 -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon executor-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="tool-title">Agent执行器</div>
+                </div>
+                <div class="tool-description">
+                    管理Agent执行流程，支持复杂任务的自动化处理
+                </div>
+                <div class="input-group">
+                    <label for="executor-goal">执行目标</label>
+                    <textarea id="executor-goal" rows="3" placeholder="描述您要完成的任务目标"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="executor-type">代理类型</label>
+                    <select id="executor-type">
+                        <option value="basic">基础代理</option>
+                        <option value="openai">OpenAI代理</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="executor-epochs">最大执行轮数</label>
+                    <input type="number" id="executor-epochs" value="10" min="1" max="20">
+                </div>
+                <button class="btn" onclick="executeAgent()">
+                    <i class="fas fa-play"></i> 执行任务
+                </button>
+                <div id="executor-result" class="result-area">
+                    <div class="result-title">执行结果</div>
+                    <div class="result-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-heart"></i> 基于ReAct框架构建的智能工具集合</p>
+        </div>
+    </div>
+
+    <script>
+        // API基础URL - 需要根据实际后端服务调整
+        const API_BASE = 'http://localhost:8000';
+
+        // 通用的API调用函数
+        async function callAPI(endpoint, data) {
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                return await response.json();
+            } catch (error) {
+                console.error('API调用失败:', error);
+                throw error;
+            }
+        }
+
+        // 显示加载状态
+        function showLoading(buttonElement) {
+            buttonElement.disabled = true;
+            buttonElement.innerHTML = '<span class="loading"></span>处理中...';
+        }
+
+        // 隐藏加载状态
+        function hideLoading(buttonElement, originalText) {
+            buttonElement.disabled = false;
+            buttonElement.innerHTML = originalText;
+        }
+
+        // 显示结果
+        function showResult(resultId, content, isError = false) {
+            const resultArea = document.getElementById(resultId);
+            const resultContent = resultArea.querySelector('.result-content');
+
+            resultContent.textContent = content;
+            resultArea.className = `result-area show ${isError ? 'error' : 'success'}`;
+        }
+
+        // 搜索功能
+        async function performSearch() {
+            const query = document.getElementById('search-query').value.trim();
+            const button = event.target;
+            const originalText = button.innerHTML;
+
+            if (!query) {
+                alert('请输入搜索关键词');
+                return;
+            }
+
+            showLoading(button);
+
+            try {
+                const response = await callAPI('/api/search', { query });
+
+                if (response.success) {
+                    showResult('search-result', `搜索关键词: ${response.query}\n\n搜索结果:\n${response.result}`);
+                } else {
+                    showResult('search-result', `搜索失败: ${response.error}`, true);
+                }
+            } catch (error) {
+                showResult('search-result', `搜索失败: ${error.message}`, true);
+            } finally {
+                hideLoading(button, originalText);
+            }
+        }
+
+        // 计算功能
+        async function performCalculation() {
+            const expression = document.getElementById('calc-expression').value.trim();
+            const calcType = document.getElementById('calc-type').value;
+            const button = event.target;
+            const originalText = button.innerHTML;
+
+            if (!expression) {
+                alert('请输入数学表达式');
+                return;
+            }
+
+            showLoading(button);
+
+            try {
+                const response = await callAPI('/api/calculate', {
+                    expression,
+                    type: calcType
+                });
+
+                if (response.success) {
+                    showResult('calc-result', `表达式: ${response.expression}\n计算器类型: ${response.type === 'standard' ? '标准' : '安全'}\n\n计算结果: ${response.result}`);
+                } else {
+                    showResult('calc-result', `计算失败: ${response.error}`, true);
+                }
+            } catch (error) {
+                showResult('calc-result', `计算失败: ${error.message}`, true);
+            } finally {
+                hideLoading(button, originalText);
+            }
+        }
+
+        // 基础ReAct代理
+        async function askBasicAgent() {
+            const question = document.getElementById('agent-question').value.trim();
+            const button = event.target;
+            const originalText = button.innerHTML;
+
+            if (!question) {
+                alert('请输入问题');
+                return;
+            }
+
+            showLoading(button);
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 3000));
+
+                const mockAnswer = `基础ReAct代理回答：\n\n针对您的问题"${question}"，我进行了以下推理：\n\nThought: 我需要分析这个问题并确定需要采取的行动。\n\nAction: 根据问题类型，我会选择合适的工具来解决。\n\nObservation: 通过分析和处理，我得到了相关结果。\n\nAnswer: 这是基于ReAct框架的模拟回答。在实际应用中，代理会根据问题类型自动选择搜索或计算工具来提供准确答案。`;
+
+                showResult('agent-result', mockAnswer);
+            } catch (error) {
+                showResult('agent-result', `代理处理失败: ${error.message}`, true);
+            } finally {
+                hideLoading(button, originalText);
+            }
+        }
+
+        // OpenAI ReAct代理
+        async function askOpenAIAgent() {
+            const question = document.getElementById('openai-question').value.trim();
+            const verbose = document.getElementById('openai-verbose').checked;
+            const button = event.target;
+            const originalText = button.innerHTML;
+
+            if (!question) {
+                alert('请输入问题');
+                return;
+            }
+
+            showLoading(button);
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 4000));
+
+                let mockAnswer = `OpenAI ReAct代理回答：\n\n`;
+
+                if (verbose) {
+                    mockAnswer += `=== 详细推理过程 ===\n\n第1轮推理：\nThought: 我需要仔细分析这个问题"${question}"并制定解决策略。\n\nAction: 根据问题的复杂性，我会选择最合适的工具组合。\n\nObservation: 通过GPT-4的强大推理能力，我能够提供更准确和详细的答案。\n\n=== 最终答案 ===\n\n`;
+                }
+
+                mockAnswer += `基于GPT-4的高级推理，针对您的问题，我提供以下回答：\n\n这是一个模拟的OpenAI ReAct代理回答。在实际应用中，这里会显示来自GPT-4模型的智能回答，包含复杂的推理过程和准确的结果。代理能够自动调用搜索和计算工具来完成复杂任务。`;
+
+                showResult('openai-result', mockAnswer);
+            } catch (error) {
+                showResult('openai-result', `AI代理处理失败: ${error.message}`, true);
+            } finally {
+                hideLoading(button, originalText);
+            }
+        }
+
+        // Agent执行器
+        async function executeAgent() {
+            const goal = document.getElementById('executor-goal').value.trim();
+            const agentType = document.getElementById('executor-type').value;
+            const maxEpochs = document.getElementById('executor-epochs').value;
+            const button = event.target;
+            const originalText = button.innerHTML;
+
+            if (!goal) {
+                alert('请输入执行目标');
+                return;
+            }
+
+            showLoading(button);
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 5000));
+
+                const mockExecution = `Agent执行器结果：\n\n[执行目标] ${goal}\n[代理类型] ${agentType === 'basic' ? '基础代理' : 'OpenAI代理'}\n[最大轮数] ${maxEpochs}\n\n=== 执行过程 ===\n\n[第1轮]\n[中间结果] 代理开始分析任务目标...\n[Execute Action] 选择合适的工具执行...\n[Observation] 获得执行结果...\n\n[第2轮]\n[中间结果] 基于前一轮结果继续处理...\n[Execute Action] 进一步优化和完善...\n[Observation] 任务执行完成\n\n[最终结果] 任务"${goal}"已成功完成。这是一个模拟的执行过程，展示了Agent执行器如何管理复杂任务的自动化处理流程。`;
+
+                showResult('executor-result', mockExecution);
+            } catch (error) {
+                showResult('executor-result', `执行失败: ${error.message}`, true);
+            } finally {
+                hideLoading(button, originalText);
+            }
+        }
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('ReAct工具集合前端页面已加载');
+
+            // 添加回车键支持
+            document.getElementById('search-query').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            document.getElementById('calc-expression').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performCalculation();
+            });
+        });
+    </script>
+</body>
+</html>
